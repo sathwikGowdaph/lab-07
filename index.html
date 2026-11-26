@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1117" />
+
+    <title>Part A | Graphics and Multimedia Lab</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #f4f6fa;
+        --surface: #ffffff;
+        --text: #172033;
+        --muted: #657187;
+        --border: #dce3ed;
+        --accent: #2563eb;
+        --accent-soft: #e8efff;
+        --code-bg: #edf1f7;
+        --code-text: #172033;
+        --shadow: 0 8px 28px rgba(20, 35, 60, 0.06);
+      }
+
+      :root[data-theme="dark"] {
+        --bg: #0d1117;
+        --surface: #151b24;
+        --text: #e6eaf2;
+        --muted: #9aa7bb;
+        --border: #293444;
+        --accent: #78a6ff;
+        --accent-soft: #1c2c49;
+        --code-bg: #090e16;
+        --code-text: #dce6f5;
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 130px;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", sans-serif;
+        line-height: 1.6;
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      /* MAIN NAVIGATION */
+
+      .main-nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-inner {
+        max-width: 1100px;
+        margin: auto;
+        padding: 13px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .brand {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 17px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a,
+      .theme-btn {
+        text-decoration: none;
+        color: var(--text);
+        padding: 8px 13px;
+        min-height: 42px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          color 0.2s,
+          background 0.2s,
+          transform 0.2s;
+      }
+
+      .nav-links a:hover,
+      .theme-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .nav-links a.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      /* PAGE */
+
+      .container {
+        width: min(100% - 32px, 900px);
+        margin: auto;
+      }
+
+      .hero {
+        padding: 55px 0 30px;
+      }
+
+      .kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: var(--accent);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .hero h1 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(30px, 6vw, 46px);
+        line-height: 1.15;
+        margin-bottom: 14px;
+      }
+
+      .hero p {
+        color: var(--muted);
+        max-width: 650px;
+      }
+
+      /* SEARCH AND TOOLBAR */
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 18px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .search-box {
+        flex: 1;
+        min-width: 200px;
+        padding: 11px 14px;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+
+      .action-btn {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 11px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .action-btn:hover {
+        opacity: 0.85;
+      }
+
+      #count {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* PROGRAM INDEX */
+
+      .program-index {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 18px 0;
+      }
+
+      .program-index a {
+        color: var(--text);
+        text-decoration: none;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 7px 13px;
+        border-radius: 7px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+      }
+
+      .program-index a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      /* PROGRAM CARDS */
+
+      .program {
+        margin: 25px 0;
+        scroll-margin-top: 130px;
+      }
+
+      .program-heading {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .program-number {
+        color: var(--accent);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+      }
+
+      .program-heading h2 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 21px;
+      }
+
+      .badge {
+        background: var(--accent-soft);
+        color: var(--accent);
+        padding: 3px 9px;
+        border-radius: 5px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .description {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+
+      .code-box {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .code-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+      }
+
+      .copy-btn {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+
+      .copy-btn:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      pre {
+        padding: 18px;
+        overflow-x: auto;
+        color: var(--code-text);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        line-height: 1.75;
+        tab-size: 4;
+        white-space: pre;
+      }
+
+      .algorithm pre {
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .empty-message {
+        padding: 35px 10px;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      /* FOOTER */
+
+      footer {
+        margin-top: 55px;
+        padding: 25px 15px;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .credit {
+        margin-top: 20px;
+        color: var(--accent);
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: 20px;
+      }
+
+      @media (max-width: 600px) {
+        .nav-inner {
+          flex-direction: column;
+          padding: 12px;
+        }
+
+        .nav-links {
+          width: 100%;
+          justify-content: center;
+          gap: 7px;
+        }
+
+        .nav-links a,
+        .theme-btn {
+          padding: 9px 10px;
+        }
+
+        .hero {
+          padding-top: 35px;
+        }
+
+        .program-heading h2 {
+          font-size: 18px;
+        }
+
+        pre {
+          font-size: 12px;
+          padding: 13px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- SHARED WEBSITE NAVIGATION -->
+    <nav class="main-nav">
+      <div class="nav-inner">
+        <a class="brand" href="index.html"> Graphics & Multimedia Lab </a>
+
+        <div class="nav-links">
+          <a href="index.html">⌂ Home</a>
+          <a href="index.html" class="active" aria-current="page">Part A</a>
+          <a href="partB.html">Part B</a>
+
+          <button class="theme-btn" id="themeToggle" type="button">
+            🌙 Theme
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- HEADER -->
+      <header class="hero">
+        <p class="kicker">Computer Graphics and Multimedia</p>
+
+        <h1>Graphics and Multimedia Lab</h1>
+
+        <p>
+          Part A contains eight C graphics programs and their corresponding
+          algorithms. Explore the programs, read the source code and copy it
+          easily.
+        </p>
+      </header>
+
+      <!-- SEARCH AND ACTIONS -->
+      <div class="toolbar">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-box"
+          placeholder="Search programs or algorithms..."
+          aria-label="Search programs"
+        />
+
+        <span id="count">12 sections</span>
+
+        <button class="action-btn" id="copyAll" type="button">
+          Copy All Programs
+        </button>
+      </div>
+
+      <!-- PROGRAM INDEX -->
+      <nav
+        class="program-index"
+        id="programIndex"
+        aria-label="Part A programs"
+      ></nav>
+
+      <!-- PROGRAM CONTENT -->
+      <main id="programContainer">
+        <!-- A1 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="a1"
+          data-number="A1"
+          data-title="Basic graphics primitives"
+          data-description="Lines, circle, ellipse, arc, rectangle, pixel and text."
+          data-file="graphics_primitives.c"
+          data-type="program"
+        >
+
+          #include<graphics.h>
+          #include<conio.h>
+
+          int main()
+          {
+          int gd=DETECT,gm;
+          initgraph(&gd,&gm,"C:\\TURBOC3\\BGI");
+          line(80,50,100,100);
+          circle(270,100,60);
+          ellipse(100,200,0,360,80,40);
+          arc(80,150,50,200,120);
+          rectangle(370,60,550,14);
+          putpixel(400,400,BLUE);
+          outtextxy(200,350,"Basic Graphics Primetives");
+          line(550,150,500,250);
+          line(500,250,600,250);
+          line(600,250,550,150);
+          getch();
+          closegraph;
+          return 0;
+          }
+        </script>
+
+        <!-- A2 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="a2"
+          data-number="A2"
+          data-title="DDA line drawing"
+          data-description="Digital Differential Analyser line drawing algorithm."
+          data-file="dda_line.c"
+          data-type="program"
+        >
+
+          #include<graphics.h>
+          #include<conio.h>
+          #include<math.h>
+
+          int main()
+          {
+           int gd=DETECT,gm;
+           initgraph(&gd,&gm,"C:\\turboc3\\BGI");
+
+           int x1=100,y1=300,x2=400,y2=100;
+           int dx=x2-x1;
+           int dy=y2-y1;
+
+           float steps=abs(dx)>abs(dy) ? abs(dx):abs(dy);
+           float xinc=dx/steps;
+           float yinc=dy/steps;
+
+           int x=x1;
+           int y=y1;
+
+           for(int i=0;i<=steps;i++)
+           {
+            putpixel(x,y,RED);
+            x=x+xinc;
+            y=y+yinc;
+           }
+
+           outtextxy(150,100,"DDA algorithm");
+           closegraph;
+           getch();
+           return 0;
+          }
+        </script>
+
+        <!-- A3 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="a3"
+          data-number="A3"
+          data-title="Bresenham's line drawing"
+          data-description="Bresenham's line drawing algorithm."
+          data-file="bresenham_line.c"
+          data-type="program"
+        >
+
+          #include<graphics.h>
+          #include<math.h>
+          #include<conio.h>
+
+          void main()
+          {
+          int gd=DETECT,gm;
+          initgraph(&gd,&gm,"c:\\turboc3\\BGI");
+
+          int x1=100,y1=200,x2=300,y2=400;
+          int dx=x2-x1;
+          int dy=y2-y1;
+          int p=2*dy-dx;
+          int x=x1;
+          int y=y1;
+
+          for(int i=0;i<=p;i++)
+          {
+          putpixel(x,y,YELLOW);
+          int p=2*dy-dx;
+          x=x+1;
+
+          if(p<0)
+          {
+          y=y;
+          p=p+2*dy;
+          }
+          else
+          {
+          y=y+1;
+          p=p+2*dy-2*dx;
+          }
+          }
+
+          outtextxy(500,400," BRESHAEMS LINE ALGORITHM");
+          getch();
+          closegraph;
+          }
+        </script>
+
+        <!-- A4 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="a4"
+          data-number="A4"
+          data-title="Bresenham's circle drawing"
+          data-description="Circle drawn with Bresenham's circle algorithm."
+          data-file="bresenham_circle.c"
+          data-type="program"
+        >
+
+          #include<graphics.h>
+          #include<math.h>
+          #include<conio.h>
+
+          void main()
+          {
+          int gd=DETECT,gm;
+          initgraph(&gd,&gm,"c:\\turboc3\\BGI");
+
+          int xc=250,yc=250;
+          int r=100;
+          int x=0;
+          int y=r;
+          int p=3-2*r;
+
+          while(x<=y)
+          {
+          putpixel(xc+x,yc+y,BLUE);
+          putpixel(xc-x,yc-y,BLUE);
+          putpixel(xc+x,yc-y,BLUE);
+          putpixel(xc-x,yc+y,BLUE);
+          putpixel(yc+y,xc+x,BLUE);
+          putpixel(yc-y,xc-x,BLUE);
+          putpixel(yc+y,xc-x,BLUE);
+          putpixel(yc-y,xc+x,BLUE);
+
+          x=x+1;
+
+          if(p<0)
+          {
+          p=p+4*x+6;
+          }
+          else
+          {
+          p=p+4*(x-y)+10;
+          y--;
+          }
+          }
+
+          outtextxy(180,50," CIRCLE ALGORITHM");
+          closegraph;
+          getch();
+          }
+        </script>
+
+        <!-- A5 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="a5"
+          data-number="A5"
+          data-title="2D transformation"
+          data-description="Translation, scaling and rotation of a triangle."
+          data-file="transform_2d.c"
+          data-type="program"
+        >
+
+          #include<graphics.h>
+          #include<math.h>
+          #include<conio.h>
+
+          int main()
+          {
+           int gd=DETECT,gm;
+           initgraph(&gd,&gm,"c:\\turboc3\\BGI");
+
+           int x1=100,y1=100;
+           int x2=150,y2=50;
+           int x3=200,y3=100;
+
+           line(x1,y1,x2,y2);
+           line(x2,y2,x3,y3);
+           line(x3,y3,x1,y1);
+
+           int tx=180,ty=0;
+
+           setcolor(YELLOW);
+
+           line(x1+tx,y1+ty,x2+tx,y2+ty);
+           line(x2+tx,y2+ty,x3+tx,y3+ty);
+           line(x3+tx,y3+ty,x1+tx,y1+ty);
+
+           float sx=1.2,sy=3.3;
+
+           setcolor(GREEN);
+
+           line(x1*sx,y1*sy,x2*sx,y2*sy);
+           line(x2*sx,y2*sy,x3*sx,y3*sy);
+           line(x3*sx,y3*sy,x1*sx,y1*sy);
+
+           float angle=40;
+           float r=angle*3.14/180;
+
+           int rx1=x1*cos(r)-y1*sin(r);
+           int ry1=x1*sin(r)+y1*cos(r);
+
+           int rx2=x2*cos(r)-y2*sin(r);
+           int ry2=x2*sin(r)+y2*cos(r);
+
+           int rx3=x3*cos(r)-y3*sin(r);
+           int ry3=x3*sin(r)+y3*cos(r);
+
+           line(rx1,ry1,rx2,ry2);
+           line(rx2,ry2,rx3,ry3);
+           line(rx3,ry3,rx1,ry1);
+
+           outtextxy(200,350,"2D TRANSFORMATION");
+
+           getch();
+           closegraph;
+           return 0;
+          }
+        </script>
+
+        <!-- A5 ALGORITHM -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="a5-algorithm"
+          data-number="A5"
+          data-title="Algorithm: 2D transformation"
+          data-description="Algorithm for translation, scaling and rotation."
+          data-file="transform_2d_algorithm.txt"
+          data-type="algorithm"
+          data-nav="false"
+        >
+
+          Algorithm: Program to Perform 2D Transformations
+
+          Step 1: Start.
+
+          Step 2: Initialize the graphics mode using initgraph().
+
+          Step 3: Define the vertices of the triangle:
+                   P1=(100,100), P2=(150,50), P3=(200,100)
+
+          Step 4: Draw the original triangle by joining the three vertices using the line() function.
+
+          Step 5: Perform Translation
+          Set translation values tx=180,ty=0
+          Calculate the translated coordinates:
+                             x'=x+tx,           y'=y+ty
+          Set the drawing colour to YELLOW.
+          Draw the translated triangle using the new coordinates.
+
+          Step 6: Perform Scaling
+          Set scaling factors Sx=1.2, Sy=3.3
+          Calculate the scaled coordinates: x'=x . Sx,   y'=y.Sy
+          Set the drawing colour to GREEN.
+          Draw the scaled triangle using the new coordinates.
+
+          Step 7: Perform Rotation
+          Set the rotation angle =40
+          Convert the angle into radians:   r=angle*3.14/180
+
+              3. Calculate the rotated coordinates:
+                   x'=xcos r-ysin r
+                   y'=xsin r+ycos r
+
+              4. Draw the rotated triangle using the new coordinates.
+
+          Step 8: Display the message “2D TRANSFORMATION
+          Step 9:  Close the graphics mode using closegraph().
+          Step 11: Stop.
+        </script>
+
+        <!-- A6 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="a6"
+          data-number="A6"
+          data-title="Cohen-Sutherland line clipping"
+          data-description="Line clipping against a rectangular window."
+          data-file="line_clipping.c"
+          data-type="program"
+        >
+
+          #include <graphics.h>
+          #include <conio.h>
+
+          int main()
+          {
+              int gd = DETECT, gm;
+              initgraph(&gd, &gm, "");
+
+              rectangle(150,100,450,300);
+
+              setcolor(WHITE);
+              line(50,50,550,350);
+
+              setcolor(YELLOW);
+
+              line(150,110,450,290);
+              outtextxy(180,80,"CLIPPING WINDOW");
+
+              getch();
+              closegraph();
+              return 0;
+          }
+        </script>
+
+        <!-- A6 ALGORITHM -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="a6-algorithm"
+          data-number="A6"
+          data-title="Algorithm: Cohen-Sutherland line clipping"
+          data-description="Algorithm for clipping a line against a rectangular window."
+          data-file="line_clipping_algorithm.txt"
+          data-type="algorithm"
+          data-nav="false"
+        >
+
+          Algorithm
+
+          Define the clipping window (xmin, ymin, xmax, ymax).
+          Compute the region code for both endpoints.
+          If both region codes are 0, accept the line.
+          If the logical AND of both region codes is not 0, reject the line.
+
+          Otherwise:
+          Find the intersection point with the clipping boundary.
+          Replace the outside endpoint with the intersection point.
+          Repeat until the line is accepted or rejected.
+          Draw the clipped line inside the clipping window.
+        </script>
+
+        <!-- A7 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="a7"
+          data-number="A7"
+          data-title="Polygon clipping"
+          data-description="Polygon clipping against a rectangular window."
+          data-file="polygon_clipping.c"
+          data-type="program"
+        >
+
+          #include <graphics.h>
+          #include <conio.h>
+
+          int main()
+          {
+              int gd = DETECT, gm;
+              initgraph(&gd, &gm, "");
+
+              rectangle(150, 100, 350, 300);
+
+              int poly[] = {100,150, 250,50, 400,150, 350,300, 150,300, 100,150};
+
+              setcolor(RED);
+              drawpoly(6, poly);
+
+              int clip[] = {150,150, 250,100, 350,150, 350,300, 150,300, 150,150};
+
+              setcolor(GREEN);
+              drawpoly(6, clip);
+
+              outtextxy(170, 80, "Polygon Clipping");
+
+              getch();
+              closegraph();
+              return 0;
+          }
+        </script>
+
+        <!-- A7 ALGORITHM -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="a7-algorithm"
+          data-number="A7"
+          data-title="Algorithm: Polygon clipping"
+          data-description="Sutherland–Hodgman polygon clipping algorithm."
+          data-file="polygon_clipping_algorithm.txt"
+          data-type="algorithm"
+          data-nav="false"
+        >
+
+          Algorithm (Sutherland–Hodgman Polygon Clipping)
+
+          1. Define the clipping window.
+          2. Draw the original polygon.
+          3. Clip the polygon against each boundary of the clipping window:
+              o Left boundary
+              o Right boundary
+              o Bottom boundary
+               o Top boundary
+          4. Calculate the intersection points wherever a polygon edge crosses a clipping boundary.
+          5. Draw the final clipped polygon.
+        </script>
+
+        <!-- A8 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="a8"
+          data-number="A8"
+          data-title="3D transformation"
+          data-description="Translation of a simple cube."
+          data-file="transform_3d.c"
+          data-type="program"
+        >
+
+          #include<graphics.h>
+          #include<math.h>
+          #include<conio.h>
+
+          int main()
+          {
+           int gd=DETECT,gm;
+           initgraph(&gd,&gm,"c:\\turboc3\\BGI");
+
+           rectangle(100,100,200,200);
+           rectangle(140,60,240,160);
+
+           line(100,100,140,60);
+           line(200,100,240,60);
+           line(200,200,240,160);
+           line(100,200,140,160);
+
+           int tx=250,ty=0;
+
+           setcolor(RED);
+
+           rectangle(100+tx,100+ty,200+tx,200+ty);
+           rectangle(140+tx,60+ty,240+tx,160+ty);
+
+           line(100+tx,100+ty,140+tx,60+ty);
+           line(200+tx,100+ty,240+tx,60+ty);
+           line(200+tx,200+ty,240+tx,160+ty);
+           line(100+tx,200+ty,140+tx,160+ty);
+
+           outtextxy(200,350,"3D TRANSFORMATION");
+
+           closegraph;
+           getch();
+           return 0;
+          }
+        </script>
+
+        <!-- A8 ALGORITHM -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="a8-algorithm"
+          data-number="A8"
+          data-title="Algorithm: 3D transformation"
+          data-description="Algorithm for 3D transformation using translation."
+          data-file="transform_3d_algorithm.txt"
+          data-type="algorithm"
+          data-nav="false"
+        >
+
+          Algorithm: 3D Transformation Using Translation
+
+          1. Draw a simple 3D cube using two rectangles connected by lines.
+          2. Read the translation values (tx, ty).
+          3. Add the translation values to all cube coordinates.
+          4. Draw the translated cube in a different color.
+        </script>
+      </main>
+
+      <footer>
+        <p>Graphics and Multimedia Lab Record | Part A – C Graphics Programs</p>
+
+        <div class="credit">Created by Gowda@273</div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const sourceElements = Array.from(document.querySelectorAll(".source"));
+
+        const container = document.getElementById("programContainer");
+        const index = document.getElementById("programIndex");
+        const search = document.getElementById("searchInput");
+        const count = document.getElementById("count");
+        const copyAllButton = document.getElementById("copyAll");
+        const themeButton = document.getElementById("themeToggle");
+
+        const sections = [];
+
+        // READ SOURCE PROGRAMS AND ALGORITHMS
+        sourceElements.forEach((element) => {
+          const data = element.dataset;
+
+          const code = element.textContent
+            .replace(/^\s*\n/, "")
+            .replace(/\s+$/, "");
+
+          const section = document.createElement("section");
+
+          section.className = "program";
+          section.id = data.id;
+
+          section.dataset.search = (
+            data.number +
+            " " +
+            data.title +
+            " " +
+            data.description +
+            " " +
+            data.file
+          ).toLowerCase();
+
+          // PROGRAM HEADING
+          const heading = document.createElement("div");
+          heading.className = "program-heading";
+
+          const number = document.createElement("span");
+          number.className = "program-number";
+          number.textContent = data.number;
+
+          const title = document.createElement("h2");
+          title.textContent = data.title;
+
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent =
+            data.type === "algorithm" ? "Algorithm" : "C Program";
+
+          heading.append(number, title, badge);
+          section.appendChild(heading);
+
+          // DESCRIPTION
+          if (data.description) {
+            const description = document.createElement("p");
+            description.className = "description";
+            description.textContent = data.description;
+            section.appendChild(description);
+          }
+
+          // CODE CONTAINER
+          const box = document.createElement("div");
+          box.className = "code-box";
+
+          const toolbar = document.createElement("div");
+          toolbar.className = "code-toolbar";
+
+          const filename = document.createElement("span");
+          filename.textContent = data.file;
+
+          const copyButton = document.createElement("button");
+          copyButton.type = "button";
+          copyButton.className = "copy-btn";
+          copyButton.textContent = "Copy";
+
+          const pre = document.createElement("pre");
+
+          if (data.type === "algorithm") {
+            pre.style.whiteSpace = "pre-wrap";
+            pre.style.fontFamily = "'Inter', sans-serif";
+          }
+
+          const codeElement = document.createElement("code");
+          codeElement.textContent = code;
+
+          pre.appendChild(codeElement);
+
+          copyButton.addEventListener("click", async () => {
+            await copyText(code, copyButton, "Copy");
+          });
+
+          toolbar.append(filename, copyButton);
+          box.append(toolbar, pre);
+          section.appendChild(box);
+
+          container.appendChild(section);
+
+          sections.push({
+            element: section,
+            data,
+            code,
+          });
+
+          // PROGRAM INDEX
+          if (data.nav !== "false") {
+            const link = document.createElement("a");
+
+            link.href = "#" + data.id;
+            link.textContent = data.number;
+
+            index.appendChild(link);
+          }
+        });
+
+        // COPY FUNCTION
+        async function copyText(text, button, defaultText) {
+          try {
+            if (!navigator.clipboard || !window.isSecureContext) {
+              throw new Error("Clipboard unavailable");
+            }
+
+            await navigator.clipboard.writeText(text);
+
+            button.textContent = "✓ Copied";
+          } catch (error) {
+            const textarea = document.createElement("textarea");
+
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+
+            document.body.appendChild(textarea);
+
+            textarea.select();
+
+            let copied = false;
+
+            try {
+              copied = document.execCommand("copy");
+            } catch (e) {
+              copied = false;
+            }
+
+            textarea.remove();
+
+            button.textContent = copied ? "✓ Copied" : "Select and copy";
+          }
+
+          setTimeout(() => {
+            button.textContent = defaultText;
+          }, 1800);
+        }
+
+        // COPY ALL C PROGRAMS
+        copyAllButton.addEventListener("click", async () => {
+          const allPrograms = sections
+            .filter((item) => item.data.type === "program")
+            .map(
+              (item) =>
+                "// " +
+                item.data.number +
+                " - " +
+                item.data.title +
+                "\n\n" +
+                item.code,
+            )
+            .join("\n\n");
+
+          await copyText(allPrograms, copyAllButton, "Copy All Programs");
+        });
+
+        // SEARCH AND FILTER
+        search.addEventListener("input", () => {
+          const query = search.value.trim().toLowerCase();
+
+          let visibleCount = 0;
+
+          sections.forEach((item) => {
+            const matches = item.element.dataset.search.includes(query);
+
+            item.element.hidden = !matches;
+
+            if (matches) {
+              visibleCount++;
+            }
+          });
+
+          count.textContent = visibleCount + " sections found";
+        });
+
+        // THEME TOGGLE
+        const savedTheme = localStorage.getItem("lab-theme");
+
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+
+        function updateThemeButton() {
+          const isDark = document.documentElement.dataset.theme === "dark";
+
+          themeButton.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+        }
+
+        updateThemeButton();
+
+        themeButton.addEventListener("click", () => {
+          const current =
+            document.documentElement.dataset.theme ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light");
+
+          const next = current === "dark" ? "light" : "dark";
+
+          document.documentElement.dataset.theme = next;
+
+          localStorage.setItem("lab-theme", next);
+
+          updateThemeButton();
+        });
+
+        // INITIAL COUNT
+        count.textContent = sections.length + " sections";
+      })();
+    </script>
+  </body>
+</html>

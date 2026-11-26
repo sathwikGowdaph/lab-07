@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1117" />
+
+    <title>Part B | Graphics and Multimedia Lab</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =========================
+   THEME VARIABLES
+========================= */
+
+      :root {
+        --bg: #f4f6fa;
+        --surface: #ffffff;
+        --text: #172033;
+        --muted: #657187;
+        --border: #dce3ed;
+        --accent: #2563eb;
+        --accent-soft: #e8efff;
+        --code-bg: #edf1f7;
+        --code-text: #172033;
+        --shadow: 0 8px 28px rgba(20, 35, 60, 0.06);
+      }
+
+      :root[data-theme="dark"] {
+        --bg: #0d1117;
+        --surface: #151b24;
+        --text: #e6eaf2;
+        --muted: #9aa7bb;
+        --border: #293444;
+        --accent: #78a6ff;
+        --accent-soft: #1c2c49;
+        --code-bg: #090e16;
+        --code-text: #dce6f5;
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 130px;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", sans-serif;
+        line-height: 1.6;
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      /* =========================
+   MAIN NAVIGATION
+========================= */
+
+      .main-nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-inner {
+        max-width: 1100px;
+        margin: auto;
+        padding: 13px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .brand {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 17px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a,
+      .theme-btn {
+        text-decoration: none;
+        color: var(--text);
+        padding: 8px 13px;
+        min-height: 42px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          color 0.2s,
+          background 0.2s,
+          transform 0.2s;
+      }
+
+      .nav-links a:hover,
+      .theme-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .nav-links a.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      /* =========================
+   PAGE LAYOUT
+========================= */
+
+      .container {
+        width: min(100% - 32px, 900px);
+        margin: auto;
+      }
+
+      .hero {
+        padding: 55px 0 30px;
+      }
+
+      .kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: var(--accent);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .hero h1 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(30px, 6vw, 46px);
+        line-height: 1.15;
+        margin-bottom: 14px;
+      }
+
+      .hero p {
+        color: var(--muted);
+        max-width: 650px;
+      }
+
+      /* =========================
+   TOOLBAR
+========================= */
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 18px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .search-box {
+        flex: 1;
+        min-width: 200px;
+        padding: 11px 14px;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+
+      .action-btn {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 11px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .action-btn:hover {
+        opacity: 0.85;
+      }
+
+      #count {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* =========================
+   PROCEDURE INDEX
+========================= */
+
+      .program-index {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 18px 0;
+      }
+
+      .program-index a {
+        color: var(--text);
+        text-decoration: none;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 7px 13px;
+        border-radius: 7px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+      }
+
+      .program-index a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      /* =========================
+   PROCEDURE CARDS
+========================= */
+
+      .program {
+        margin: 25px 0;
+        scroll-margin-top: 130px;
+      }
+
+      .program-heading {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .program-number {
+        color: var(--accent);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+      }
+
+      .program-heading h2 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 21px;
+      }
+
+      .badge {
+        background: var(--accent-soft);
+        color: var(--accent);
+        padding: 3px 9px;
+        border-radius: 5px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .description {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+
+      .code-box {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .code-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+      }
+
+      .copy-btn {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+
+      .copy-btn:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      pre {
+        padding: 18px;
+        overflow-x: auto;
+        color: var(--code-text);
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        line-height: 1.85;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .empty-message {
+        padding: 35px 10px;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      /* =========================
+   FOOTER
+========================= */
+
+      footer {
+        margin-top: 55px;
+        padding: 25px 15px;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .credit {
+        margin-top: 20px;
+        color: var(--accent);
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: 20px;
+      }
+
+      /* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+      @media (max-width: 600px) {
+        .nav-inner {
+          flex-direction: column;
+          padding: 12px;
+        }
+
+        .nav-links {
+          width: 100%;
+          justify-content: center;
+          gap: 7px;
+        }
+
+        .nav-links a,
+        .theme-btn {
+          padding: 9px 10px;
+        }
+
+        .hero {
+          padding-top: 35px;
+        }
+
+        .program-heading h2 {
+          font-size: 18px;
+        }
+
+        pre {
+          font-size: 13px;
+          padding: 13px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =========================
+     SHARED WEBSITE NAVIGATION
+========================= -->
+
+    <nav class="main-nav">
+      <div class="nav-inner">
+        <a class="brand" href="index.html"> Graphics & Multimedia Lab </a>
+
+        <div class="nav-links">
+          <a href="index.html">⌂ Home</a>
+
+          <a href="index.html">Part A</a>
+
+          <a href="partB.html" class="active" aria-current="page">Part B</a>
+
+          <button class="theme-btn" id="themeToggle" type="button">
+            🌙 Theme
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- =========================
+         HEADER
+    ========================= -->
+
+      <header class="hero">
+        <p class="kicker">Computer Graphics and Multimedia</p>
+
+        <h1>Graphics and Multimedia Lab</h1>
+
+        <p>
+          Part B contains seven practical procedures covering image editing,
+          audio recording, audio operations and video editing. Explore each
+          procedure and copy its instructions.
+        </p>
+      </header>
+
+      <!-- =========================
+         SEARCH AND TOOLBAR
+    ========================= -->
+
+      <div class="toolbar">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-box"
+          placeholder="Search procedures or software..."
+          aria-label="Search procedures"
+        />
+
+        <span id="count">7 procedures</span>
+
+        <button class="action-btn" id="copyAll" type="button">
+          Copy All Procedures
+        </button>
+      </div>
+
+      <!-- =========================
+         PROCEDURE INDEX
+    ========================= -->
+
+      <nav
+        class="program-index"
+        id="programIndex"
+        aria-label="Part B procedures"
+      ></nav>
+
+      <!-- =========================
+         PROCEDURE CONTENT
+    ========================= -->
+
+      <main id="programContainer">
+        <!-- B1 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="b1"
+          data-number="B1"
+          data-title="Create and edit images in GIMP"
+          data-description="Create and edit images using image editing software such as Adobe Photoshop or GIMP."
+          data-file="gimp_create_edit_images.txt"
+          data-software="GIMP"
+        >
+
+          Create and edit images using image editing software such as Adobe Photoshop or GIMP.
+
+          1. Create a New Document: Set up canvas dimensions.
+             • Open GIMP. Click File > New
+             • Set Width to 1280 and Height to 720 pixels. Click OK.
+
+          2. Add Background Color: Add color foundation.
+             • Click the Foreground Color box in the left toolbox to pick a color.
+
+          3. Add an Image: Combine photos into the project and using pencil tool
+             • Click File > open
+             • Select an image file from your computer and click Open.
+             • Select the Pencil Tool (N), pick a contrasting color, and draw on top of the shape.
+             • To undo any mistakes, press Ctrl + Z
+
+          4. Draw a Shape: Adding a basic object (rectangle or ellipse) and adding text tool
+             • Select the Rectangle Select Tool (R) from the left toolbar. Click and drag to make a box on the canvas.
+             • Click the Foreground Color box (top black rectangle in the toolbar) and pick your preferred color.
+             • Select the brush tool and click inside the selected rectangle to fill it.
+             • Select the Text Tool.
+
+          5. Save and Export: Save source file and export
+             • Save project file: Click File > Save As... to save as a GIMP .xcf file (allows editing later).
+             • Export image file: Click File > Export As..., name it program1.png, and click Export.
+        </script>
+
+        <!-- B2 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="b2"
+          data-number="B2"
+          data-title="Image enhancement in GIMP"
+          data-description="Perform image enhancement operations such as cropping, resizing, brightness, and contrast adjustment using GIMP software."
+          data-file="gimp_image_enhancement.txt"
+          data-software="GIMP"
+        >
+
+          Perform image enhancement operations such as cropping, resizing, brightness, and contrast adjustment using GIMP software
+
+          1. Open Your Photo: Load target image.
+             • Click File > Open..., choose your target photograph, and click Open.
+
+          2. Crop the Image: Remove unwanted border areas.
+             • Select the Crop Tool (Shift + C) from the toolbar.
+             • Click and drag a box over the region you want to keep. Press Enter on your keyboard to apply.
+
+          3. Resize (Scale) the Image: Change pixel dimensions.
+             • Go to top menu: Image > Scale Image.
+             • Enter a new value for Width (e.g., 800 pixels). Ensure the chain icon is linked to maintain proportions.
+             • Click Scale.
+
+          4. Adjust Brightness & Contrast: Fix overall lighting and depth.
+             • Go to top menu: Colors > Brightness-Contrast...
+             • Drag the Brightness slider right to make the image brighter.
+             • Drag the Contrast slider right to make colors stand out.
+             • Click OK.
+
+          5. Export Final Image: Save enhanced output.
+             • Click File > Export As..., name it enhanced_photo.jpg, and click Export.
+        </script>
+
+        <!-- B3 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="b3"
+          data-number="B3"
+          data-title="Poster or banner design in GIMP"
+          data-description="Design a poster or banner using graphics tools in GIMP software."
+          data-file="gimp_poster_banner.txt"
+          data-software="GIMP"
+        >
+
+          Design a poster or banner using graphics tools in GIMP software
+
+          • Open the GIMP application.
+          • Select File → New to create a new document.
+          • Set the poster size to 1080 × 1350 pixels.
+          • Select the background Tool to apply a background colour.
+          • Use the Gradient Tool to create an attractive background.
+          • Use the Scale Tool to resize the pictures.
+          • Use the Move Tool to arrange the pictures.
+          • Select the Text Tool to add the poster heading.
+          • Change the font style, size and colour.
+          • Use the Brush Tool to add decorative designs.
+          • Use the Rectangle Select Tool to create borders and shapes.
+          • Add the event name, date, time and venue.
+          • Arrange all text and images properly.
+          • Save the project using File → Save As in XCF format.
+          • Export the final design using File → Export As in JPG or PNG format.
+        </script>
+
+        <!-- B4 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="b4"
+          data-number="B4"
+          data-title="Record and edit audio in Audacity"
+          data-description="Record and edit audio using software such as Audacity."
+          data-file="audacity_record_edit.txt"
+          data-software="Audacity"
+        >
+
+          Record and edit audio using software such as Audacity.
+
+          • Record: open Audacity and press Record.
+          • Edit: Use tools such as Cut, Copy, Paste and Delete to remove unwanted parts and arrange the recording
+          • Export: Save the project and export the finished audio in a format such as MP3
+
+          1. Record the audio First
+             1. Open Audacity.
+             2. Speak into the device and check that the volume meter responds.
+             3. Click the Record (●) button.
+             4. Speak clearly and keep a consistent distance from the microphone.
+             5. When you finish, click Stop (■).
+
+          2. Edit the recording:
+             After recording, your voice will appear as a waveform.
+             You can select unwanted portions with your mouse and:
+             • Cut/Delete – remove mistakes, silence, or unwanted sounds.
+             • Copy/Paste – duplicate or move sections.
+             For example, if you make a mistake while speaking, select that part of the waveform and delete it.
+
+          3. Save and export the audio
+             • Save the Audacity project so you can edit it again later.
+             • Choose File → Export Audio.
+             • Select the desired format: o WAV – high quality, larger file
+        </script>
+
+        <!-- B5 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="b5"
+          data-number="B5"
+          data-title="Audio operations in Audacity"
+          data-description="Perform audio operations such as noise reduction, trimming, mixing, and adding sound effects."
+          data-file="audacity_audio_operations.txt"
+          data-software="Audacity"
+        >
+
+          Perform audio operations such as noise reduction, trimming, mixing, and adding sound effects.
+
+          1. Noise Reduction: Removes unwanted background noise.
+             Steps:
+             1. Open the audio file in Audacity.
+             2. Select a small portion where only the unwanted background noise can be heard.
+             3. Go to Effect → Noise Reduction.
+             4. Select Get Noise Profile.
+             5. Select the entire audio recording.
+             6. Open Noise Reduction again and apply the effect.
+             7. Play the audio and check whether the background noise has been reduced.
+
+          2. Trimming: Removes unwanted sections.
+             Steps:
+             1. Open the recording in Audacity.
+             2. Use the mouse to select the unwanted portion.
+             3. Click Delete or Cut.
+             4. Repeat the process for unwanted parts at the beginning or end.
+             5. Play the audio to make sure the desired content remains.
+
+          3. Mixing: Combines multiple audio tracks.
+             For example, you can combine your voice, Background music or sound effect
+             Steps:
+             1. Open your main audio recording in Audacity.
+             2. Import another audio file using File → Import → Audio.
+             3. The different recordings will appear as separate tracks.
+             4. Adjust the volume of each track.
+             5. Move the tracks so they start at the appropriate time.
+             6. Play all the tracks together and check the result.
+             7. Export the final mixed audio.
+
+          4. Adding Sound Effects: Adding extra sounds to improve the recording.
+             Examples include: Applause, Telephone ringing...
+             Steps:
+             1. Open your main audio recording.
+             2. Import the sound-effect file.
+             3. Place it at the required position in the timeline.
+             4. Adjust its volume so it does not overpower the main audio.
+             5. Use Fade In or Fade Out if necessary.
+             6. Play the recording and check the effect.
+             7. Export the completed audio.
+        </script>
+
+        <!-- B6 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="b6"
+          data-number="B6"
+          data-title="Create and edit a video in OpenShot"
+          data-description="Create and edit a video using OpenShot."
+          data-file="openshot_create_edit_video.txt"
+          data-software="OpenShot"
+        >
+
+          Create and Edit a Video Using OpenShot
+
+          Steps:
+          1. Open OpenShot Video Editor.
+          2. Click File → Import Files and add pictures.
+          3. Drag the pictures onto Track 1 in the timeline.
+          4. Adjust each picture to about 3–4 seconds.
+          5. Add text using Title.
+          6. Add transitions between pictures:
+             • Open Transitions.
+             • Choose a simple transition such as Fade.
+             • Drag it between two clips.
+          7. Add background music:
+             • Import an MP3 file.
+             • Drag it to Track 2.
+             • Reduce the volume if necessary.
+          8. Preview the video using the Play button.
+          9. Click Export Project → Export Video.
+          10. Select MP4 and click Export Video.
+        </script>
+
+        <!-- B7 -->
+        <script
+          type="text/plain"
+          class="source"
+          data-id="b7"
+          data-number="B7"
+          data-title="Short video presentation or advertisement"
+          data-description="Create a short video presentation or advertisement."
+          data-file="openshot_short_video.txt"
+          data-software="OpenShot"
+        >
+
+          Create a short video presentation or advertisement.
+
+          Steps:
+          1. Open OpenShot.
+          2. Import your 3-4 small nature video clips.
+          3. Drag them onto Track 1.
+          4. Trim each clip to around 5–8 seconds.
+          5. Arrange them in the desired order.
+          6. Add Fade transitions between clips.
+          7. Add text using Title.
+          8. Add relaxing background music on Track 2.
+          9. Reduce the music volume so the video sounds pleasant.
+          10. Add a final title such as “Explore Nature”.
+          11. Preview the complete video.
+        </script>
+      </main>
+
+      <!-- =========================
+         FOOTER
+    ========================= -->
+
+      <footer>
+        <p>
+          Graphics and Multimedia Lab Record | Part B – Multimedia Practical
+          Procedures
+        </p>
+
+        <div class="credit">Created by Gowda@273</div>
+      </footer>
+    </div>
+
+    <!-- =========================
+     JAVASCRIPT FUNCTIONS
+========================= -->
+
+    <script>
+      (function () {
+        "use strict";
+
+        const sourceElements = Array.from(document.querySelectorAll(".source"));
+
+        const container = document.getElementById("programContainer");
+
+        const index = document.getElementById("programIndex");
+
+        const search = document.getElementById("searchInput");
+
+        const count = document.getElementById("count");
+
+        const copyAllButton = document.getElementById("copyAll");
+
+        const themeButton = document.getElementById("themeToggle");
+
+        const sections = [];
+
+        /* =========================
+       LOAD PROCEDURES
+    ========================= */
+
+        sourceElements.forEach((element) => {
+          const data = element.dataset;
+
+          const procedureText = element.textContent
+            .replace(/^\s*\n/, "")
+            .replace(/\s+$/, "");
+
+          const section = document.createElement("section");
+
+          section.className = "program";
+          section.id = data.id;
+
+          section.dataset.search = (
+            data.number +
+            " " +
+            data.title +
+            " " +
+            data.description +
+            " " +
+            data.software +
+            " " +
+            data.file
+          ).toLowerCase();
+
+          /* PROCEDURE HEADING */
+
+          const heading = document.createElement("div");
+
+          heading.className = "program-heading";
+
+          const number = document.createElement("span");
+
+          number.className = "program-number";
+          number.textContent = data.number;
+
+          const title = document.createElement("h2");
+
+          title.textContent = data.title;
+
+          const badge = document.createElement("span");
+
+          badge.className = "badge";
+          badge.textContent = data.software;
+
+          heading.append(number, title, badge);
+
+          section.appendChild(heading);
+
+          /* DESCRIPTION */
+
+          if (data.description) {
+            const description = document.createElement("p");
+
+            description.className = "description";
+            description.textContent = data.description;
+
+            section.appendChild(description);
+          }
+
+          /* PROCEDURE CONTENT BOX */
+
+          const box = document.createElement("div");
+
+          box.className = "code-box";
+
+          /* TOOLBAR */
+
+          const toolbar = document.createElement("div");
+
+          toolbar.className = "code-toolbar";
+
+          const filename = document.createElement("span");
+
+          filename.textContent = data.file;
+
+          /* COPY BUTTON */
+
+          const copyButton = document.createElement("button");
+
+          copyButton.type = "button";
+          copyButton.className = "copy-btn";
+          copyButton.textContent = "Copy";
+
+          /* PROCEDURE TEXT */
+
+          const pre = document.createElement("pre");
+
+          const codeElement = document.createElement("code");
+
+          codeElement.textContent = procedureText;
+
+          pre.appendChild(codeElement);
+
+          /* INDIVIDUAL COPY */
+
+          copyButton.addEventListener("click", async () => {
+            await copyText(procedureText, copyButton, "Copy");
+          });
+
+          toolbar.append(filename, copyButton);
+
+          box.append(toolbar, pre);
+
+          section.appendChild(box);
+
+          container.appendChild(section);
+
+          /* STORE PROCEDURE */
+
+          sections.push({
+            element: section,
+            data,
+            code: procedureText,
+          });
+
+          /* CREATE INDEX LINKS */
+
+          const link = document.createElement("a");
+
+          link.href = "#" + data.id;
+
+          link.textContent = data.number;
+
+          index.appendChild(link);
+        });
+
+        /* =========================
+       COPY FUNCTION
+    ========================= */
+
+        async function copyText(text, button, defaultText) {
+          try {
+            if (!navigator.clipboard || !window.isSecureContext) {
+              throw new Error("Clipboard unavailable");
+            }
+
+            await navigator.clipboard.writeText(text);
+
+            button.textContent = "✓ Copied";
+          } catch (error) {
+            const textarea = document.createElement("textarea");
+
+            textarea.value = text;
+
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+
+            document.body.appendChild(textarea);
+
+            textarea.select();
+
+            let copied = false;
+
+            try {
+              copied = document.execCommand("copy");
+            } catch (e) {
+              copied = false;
+            }
+
+            textarea.remove();
+
+            button.textContent = copied ? "✓ Copied" : "Select and copy";
+          }
+
+          setTimeout(() => {
+            button.textContent = defaultText;
+          }, 1800);
+        }
+
+        /* =========================
+       COPY ALL PROCEDURES
+    ========================= */
+
+        copyAllButton.addEventListener("click", async () => {
+          const allProcedures = sections
+            .map((item) => {
+              return (
+                item.data.number + " - " + item.data.title + "\n\n" + item.code
+              );
+            })
+            .join("\n\n------------------------\n\n");
+
+          await copyText(allProcedures, copyAllButton, "Copy All Procedures");
+        });
+
+        /* =========================
+       SEARCH AND FILTER
+    ========================= */
+
+        search.addEventListener("input", () => {
+          const query = search.value.trim().toLowerCase();
+
+          let visibleCount = 0;
+
+          sections.forEach((item) => {
+            const matches = item.element.dataset.search.includes(query);
+
+            item.element.hidden = !matches;
+
+            if (matches) {
+              visibleCount++;
+            }
+          });
+
+          count.textContent = visibleCount + " procedures found";
+        });
+
+        /* =========================
+       DARK / LIGHT THEME
+    ========================= */
+
+        const savedTheme = localStorage.getItem("lab-theme");
+
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+
+        function updateThemeButton() {
+          const isDark = document.documentElement.dataset.theme === "dark";
+
+          themeButton.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+        }
+
+        updateThemeButton();
+
+        themeButton.addEventListener("click", () => {
+          const current =
+            document.documentElement.dataset.theme ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light");
+
+          const next = current === "dark" ? "light" : "dark";
+
+          document.documentElement.dataset.theme = next;
+
+          localStorage.setItem("lab-theme", next);
+
+          updateThemeButton();
+        });
+
+        /* =========================
+       INITIAL COUNT
+    ========================= */
+
+        count.textContent = sections.length + " procedures";
+      })();
+    </script>
+  </body>
+</html>
